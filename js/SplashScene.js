@@ -1,3 +1,4 @@
+import GameAudio from './GameAudio.js';
 import { WIDTH, HEIGHT, ACTOR_SIZE, WORLD_CELL_SIZE } from './config.js';
 import DigDugFont from './DigDugFont.js';
 import SoilGrid from './SoilGrid.js';
@@ -16,9 +17,10 @@ export default class SplashScene extends Phaser.Scene {
     }
 
     preload() {
-        this.load.image('splash', 'assets/splash.png');
-        this.load.image('title', 'assets/title.png');
-        this.load.image('namco', 'assets/namco.png');
+        GameAudio.preload(this);
+        this.load.image('splash', 'assets/images/splash.png');
+        this.load.image('title', 'assets/images/title.png');
+        this.load.image('namco', 'assets/images/namco.png');
         this.load.image('fygar-fire', 'assets/sprites/fygar fire.png');
         this.load.spritesheet('fygar', 'assets/sprites/Fygar.png', {
             frameWidth: 26, frameHeight: 26
@@ -35,6 +37,7 @@ export default class SplashScene extends Phaser.Scene {
     }
 
     create() {
+        this.audio = new GameAudio(this);
         this.processionStarted = false;
         this.processionFrozen = false;
         this.pitCollapsed = false;
@@ -177,6 +180,7 @@ export default class SplashScene extends Phaser.Scene {
                 pooka.anims.stop();
                 fire.once('animationcomplete', () => this.resumeProcession());
                 fire.setVisible(true).play('fygar-breathe-fire');
+                this.audio.play('flame');
             }
         });
     }
@@ -230,6 +234,7 @@ export default class SplashScene extends Phaser.Scene {
     }
 
     dropEnemiesOntoTitle(pitLeft, pitRight, pitBottom) {
+        this.audio.play('rockHit');
         if (this.procession?.active) {
             this.processionFire.setVisible(false);
             const titleTop = pitBottom - this.title.displayHeight;

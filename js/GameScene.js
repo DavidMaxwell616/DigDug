@@ -1,3 +1,5 @@
+import GameAudio from './GameAudio.js';
+import { saveHighScores, recordFinishedGame } from './HighScores.js';
 import { WIDTH, HEIGHT, ACTOR_SIZE, WORLD_CELL_SIZE, PLAYER_SPEED, ENEMY_SPEED, COLOR_PALETTE } from './config.js';
 import DigDugFont from './DigDugFont.js';
 import SoilGrid from './SoilGrid.js';
@@ -22,9 +24,10 @@ export default class GameScene extends Phaser.Scene {
     }
 
     preload() {
+        GameAudio.preload(this);
         if (!this.textures.exists('fygar-fire')) this.load.image('fygar-fire', 'assets/sprites/fygar fire.png');
         this.load.spritesheet('vegetables', 'assets/sprites/plants.png', { frameWidth: 16, frameHeight: 16 });
-        this.load.json('levels', 'assets/levels.json');
+        this.load.json('levels', 'assets/json/levels.json');
         this.load.spritesheet('digger-hose', 'assets/sprites/digger hose.png', {
             frameWidth: 32, frameHeight: 8
         });
@@ -45,6 +48,9 @@ export default class GameScene extends Phaser.Scene {
     }
 
     create(data = {}) {
+        this.physics.resume();
+        this.audio = new GameAudio(this);
+        this.audio.play('start');
         this.round = data.round ?? 1;
         const difficulty = Math.max(0, this.round - 1);
         // Preserve the first twelve rounds, then keep increasing difficulty on
@@ -60,6 +66,7 @@ export default class GameScene extends Phaser.Scene {
         this.lives = data.lives ?? 3;
         this.playerSquashed = false;
         this.playerDead = false;
+        this.gameOver = false;
         this.deathAnimationDone = false;
         this.deathRockLanded = false;
         this.deathRestartScheduled = false;
@@ -77,6 +84,7 @@ export default class GameScene extends Phaser.Scene {
         this.introPhase = 'waiting';
         this.registry.set('round', this.round);
         this.registry.set('score', data.score ?? 0);
+        if (data.score === undefined) this.registry.set('recordCelebrated', false);
         this.createTerrain();
         this.createAnimations();
         this.physics.world.setBounds(0, this.level.groundY - ACTOR_SIZE, WIDTH,
@@ -314,6 +322,7 @@ export default class GameScene extends Phaser.Scene {
             .setAngle(Math.atan2(direction.y, direction.x) * 180 / Math.PI)
             .setVisible(true).play('digger-hose-shoot');
 
+        this.audio.play(target ? 'pump' : 'shot');
         if (!target) return;
         target.ghosting = false;
         this.stopFygarFire(target);
@@ -363,11 +372,20 @@ export default class GameScene extends Phaser.Scene {
 
     addScore(points, x, y) {
         const score = this.registry.get('score') + points;
-        const highScore = Math.max(this.registry.get('highScore') ?? 10000, score);
+        const previousBest = this.registry.get('highScore') ?? 10000;
+        const highScore = Math.max(previousBest, score);
         this.registry.set('score', score);
         this.registry.set('highScore', highScore);
         this.scoreText.setText(String(score).padStart(2, '0'));
         this.highScoreText.setText(String(highScore));
+        if (score > previousBest) {
+            saveHighScores(this.registry);
+            if (!this.registry.get('recordCelebrated')) {
+                this.registry.set('recordCelebrated', true);
+                this.audio.play('highScore');
+                this.highScoreText.setTint(0xffff00);
+            }
+        }
         if (x === undefined) return;
         const popup = this.font.add(x, y, points).setOrigin(0.5).setTint(0x55cddd).setDepth(6);
         this.tweens.add({
@@ -378,6 +396,7 @@ export default class GameScene extends Phaser.Scene {
 
     burstEnemy(enemy, crushed = false) {
         if (!enemy.active || (enemy.squashed && !crushed)) return;
+        if (!crushed) this.audio.play('burst');
         if (!crushed) this.addScore(this.pumpPoints(enemy), enemy.x, enemy.y - ACTOR_SIZE / 2);
         this.enemies = this.enemies.filter(candidate => candidate !== enemy);
         enemy.destroy();
@@ -418,6 +437,7 @@ export default class GameScene extends Phaser.Scene {
         const treat = this.vegetable;
         if (!treat || Math.abs(this.player.x - treat.x) >= ACTOR_SIZE ||
             Math.abs(this.player.y - treat.y) >= ACTOR_SIZE) return;
+        this.audio.play('bonus');
         this.addScore(treat.points, treat.x, treat.y);
         treat.destroy();
         this.vegetable = null;
@@ -425,6 +445,8 @@ export default class GameScene extends Phaser.Scene {
 
     advanceLevel() {
         if (this.advancingLevel) return;
+        this.audio.stopMusic();
+        this.audio.play('clear');
         this.advancingLevel = true;
         this.ready = false;
         this.moveTarget = null;
@@ -504,6 +526,7 @@ export default class GameScene extends Phaser.Scene {
         enemy.fire.setPosition(enemy.x + direction * ACTOR_SIZE / 2, enemy.y - ACTOR_SIZE / 2)
             .setOrigin(direction > 0 ? 0 : 1, 0.5).setFlipX(enemy.flipX)
             .setVisible(true).play('level-fygar-fire');
+        this.audio.play('flame');
         return true;
     }
 
@@ -519,6 +542,7 @@ export default class GameScene extends Phaser.Scene {
                 y: Math.max(this.level.groundY + ACTOR_SIZE / 2,
                     Math.min(this.level.bottomY - ACTOR_SIZE / 2, target.y))
             };
+            this.audio.play('ghost');
             enemy.ghosting = true;
             enemy.tunnelRoute = [];
             enemy.ghostEnteredSoil = false;
@@ -572,6 +596,7 @@ export default class GameScene extends Phaser.Scene {
         const survivors = this.enemies.filter(enemy => enemy.active && !enemy.bursting && !enemy.squashed);
         if (survivors.length !== 1 || survivors[0].fleeing) return;
         const enemy = survivors[0];
+        this.audio.play('last');
         enemy.fleeing = true;
         enemy.ghosting = false;
         this.stopFygarFire(enemy);
@@ -613,7 +638,7 @@ export default class GameScene extends Phaser.Scene {
     }
 
     update(time, delta) {
-        if (this.advancingLevel) return;
+        if (this.advancingLevel || this.gameOver) return;
         if (this.playerDead) {
             this.updateRocks(delta);
             return;
@@ -622,7 +647,12 @@ export default class GameScene extends Phaser.Scene {
             this.updateIntro();
             return;
         }
+        const previousX = this.player.x;
+        const previousY = this.player.y;
         this.movePlayer(delta);
+        const fleeing = this.enemies.some(enemy => enemy.fleeing && !enemy.bursting && !enemy.squashed);
+        this.audio.setMusic(fleeing ? 'lastMusic' : 'music',
+            fleeing || this.player.x !== previousX || this.player.y !== previousY);
         this.digTunnel(true);
         this.collectVegetable();
         this.startLastEnemyEscape();
@@ -794,6 +824,7 @@ export default class GameScene extends Phaser.Scene {
                 // A newly unsupported rock waits for Digger to leave its fall path.
                 // Once in motion, it no longer grants this protection.
                 if (!rock.falling && playerUnderneath) continue;
+                if (!rock.falling) this.audio.play('rockDrop');
                 rock.falling = true;
                 const dt = Math.min(delta / 1000, 0.05);
                 rock.fallSpeed = Math.min(300, rock.fallSpeed + 600 * dt);
@@ -808,6 +839,7 @@ export default class GameScene extends Phaser.Scene {
                     const enemyTop = enemy.y - ACTOR_SIZE;
                     if (Math.abs(enemy.x - rock.x) < ACTOR_SIZE &&
                         enemy.y >= oldBottom && enemyTop <= nextBottom) {
+                        this.audio.play('rockHit');
                         enemy.squashed = true;
                         this.startLastEnemyEscape();
                         this.stopFygarFire(enemy);
@@ -822,6 +854,7 @@ export default class GameScene extends Phaser.Scene {
             }
             if (rock.carryingPlayer) this.player.setPosition(rock.x, rock.y);
             if (rock.falling && rock.y + half >= floor - 0.01) {
+                this.audio.play('rockBreak');
                 rock.falling = false;
                 rock.fallSpeed = 0;
                 if (!rock.countedFall) {
@@ -873,6 +906,9 @@ export default class GameScene extends Phaser.Scene {
 
     killPlayer(rock = null) {
         if (this.playerDead) return;
+        this.audio.stopMusic();
+        this.audio.play(rock ? 'rockHit' : 'death');
+        if (rock) this.audio.play('death');
         this.playerDead = true;
         this.playerSquashed = !!rock;
         this.deathRockLanded = !rock;
@@ -905,10 +941,31 @@ export default class GameScene extends Phaser.Scene {
             if (this.lives > 0) {
                 this.scene.restart({ round: this.round, score: this.registry.get('score'), lives: this.lives });
             } else {
-                this.font.add(WIDTH / 2, HEIGHT / 2, 'GAME OVER').setOrigin(0.5).setDepth(10);
-                this.time.delayedCall(1500, () => this.scene.start('Splash'));
+                this.showGameOver();
             }
         });
+    }
+
+    showGameOver() {
+        if (this.gameOver) return;
+        this.gameOver = true;
+        this.ready = false;
+        this.physics.pause();
+        this.audio.stopAll();
+        const scores = recordFinishedGame(this.registry, this.registry.get('score'), this.round);
+        this.add.rectangle(WIDTH / 2, HEIGHT / 2 + 70, 352, 220, 0x000000, 0.95).setDepth(9);
+        this.font.add(WIDTH / 2, HEIGHT / 2, 'GAME OVER', 24)
+            .setOrigin(0.5).setTint(0xff3030).setDepth(10);
+        this.font.add(WIDTH / 2, HEIGHT / 2 + 36, 'HIGH SCORES', 16)
+            .setOrigin(0.5).setTint(0xffff00).setDepth(10);
+        scores.forEach((entry, index) => {
+            const label = `${index + 1}  ${String(entry.score).padStart(7, ' ')}  R${entry.round}`;
+            this.font.add(WIDTH / 2, HEIGHT / 2 + 64 + index * 22, label, 16)
+                .setOrigin(0.5).setDepth(10);
+        });
+        const sound = this.audio.play('gameOver');
+        const pause = Math.max(5000, (sound?.duration ?? 0) * 1000 + 250);
+        this.time.delayedCall(pause, () => this.scene.start('Splash'));
     }
 
     excavate(left, top, right, bottom) {

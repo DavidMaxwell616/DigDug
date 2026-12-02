@@ -3,7 +3,7 @@ const FONT_KEY = 'digdugfont';
 export default class DigDugFont {
     static preload(scene) {
         if (!scene.textures.exists(FONT_KEY)) {
-            scene.load.image(FONT_KEY, 'assets/digdugfont.png');
+            scene.load.image(FONT_KEY, 'assets/images/digdugfont.png');
         }
     }
 

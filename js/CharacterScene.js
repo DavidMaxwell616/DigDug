@@ -1,3 +1,4 @@
+import GameAudio from './GameAudio.js';
 import { WIDTH, HEIGHT, ACTOR_SIZE } from './config.js';
 import DigDugFont from './DigDugFont.js';
 
@@ -12,12 +13,14 @@ export default class CharacterScene extends Phaser.Scene {
     }
 
     preload() {
+        GameAudio.preload(this);
         this.load.spritesheet('character-hose', 'assets/sprites/digger hose.png', {
             frameWidth: 32, frameHeight: 8
         });
     }
 
     create() {
+        this.audio = new GameAudio(this);
         this.cameras.main.setBackgroundColor('#000000');
         this.font = new DigDugFont(this);
         for (const [x, label, value] of [
@@ -90,6 +93,7 @@ export default class CharacterScene extends Phaser.Scene {
         this.fire.setPosition(this.fygar.x + direction * ACTOR_SIZE / 2, this.fygar.y - ACTOR_SIZE / 2)
             .setOrigin(direction > 0 ? 0 : 1, 0.5).setFlipX(this.fygar.flipX)
             .setVisible(true).play('fygar-breathe-fire');
+        this.audio.play('flame');
     }
 
     stopFygarFire() {
@@ -112,6 +116,7 @@ export default class CharacterScene extends Phaser.Scene {
             .setAngle(direction < 0 ? 180 : 0).setDisplaySize(reach, 8 * ACTOR_SIZE / 15);
         frames.forEach((frame, index) => {
             this.time.delayedCall(index * 600, () => {
+                this.audio.play(index === frames.length - 1 ? 'burst' : 'pump');
                 enemy.setFrame(frame);
                 this.digger.setFrame(index % 2);
                 this.hose.setFrame(0).setVisible(true);
