@@ -1,4 +1,5 @@
 import SplashScene from './SplashScene.js';
+import CharacterScene from './CharacterScene.js';
 import GameScene from './GameScene.js';
 import { WIDTH, HEIGHT } from './config.js';
 
@@ -16,7 +17,7 @@ const config = {
         }
     },
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
-    scene: [SplashScene, GameScene]
+    scene: [SplashScene, CharacterScene, GameScene]
 };
 
 new Phaser.Game(config);

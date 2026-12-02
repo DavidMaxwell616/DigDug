@@ -1,0 +1,1625 @@
+{
+    "levels": [
+        {
+            "groundY": 76,
+            "introTunnel": 2,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 48,
+                    "y": 208,
+                    "width": 28,
+                    "height": 152
+                },
+                {
+                    "x": 352,
+                    "y": 144,
+                    "width": 120,
+                    "height": 28
+                },
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 88,
+                    "height": 28
+                },
+                {
+                    "x": 128,
+                    "y": 400,
+                    "width": 120,
+                    "height": 28
+                },
+                {
+                    "x": 304,
+                    "y": 432,
+                    "width": 28,
+                    "height": 152
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 144,
+                    "y": 176
+                },
+                {
+                    "x": 336,
+                    "y": 368
+                },
+                {
+                    "x": 112,
+                    "y": 432
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "pooka",
+                    "x": 48,
+                    "y": 146,
+                    "tunnel": 0,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 368,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 400,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 304,
+                    "y": 464,
+                    "tunnel": 4,
+                    "axis": "y"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 368,
+                    "y": 176,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 80,
+                    "y": 272,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 48,
+                    "y": 400,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 240,
+                    "y": 368,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 368,
+                    "y": 432,
+                    "width": 92,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 80,
+                    "y": 144
+                },
+                {
+                    "x": 272,
+                    "y": 176
+                },
+                {
+                    "x": 400,
+                    "y": 336
+                },
+                {
+                    "x": 144,
+                    "y": 432
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 368,
+                    "y": 176,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 80,
+                    "y": 272,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 48,
+                    "y": 400,
+                    "tunnel": 3,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 240,
+                    "y": 368,
+                    "tunnel": 4,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 368,
+                    "y": 432,
+                    "tunnel": 5,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 368,
+                    "y": 144,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 240,
+                    "y": 208,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 80,
+                    "y": 240,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 176,
+                    "y": 400,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 304,
+                    "y": 464,
+                    "width": 92,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 80,
+                    "y": 144
+                },
+                {
+                    "x": 368,
+                    "y": 272
+                },
+                {
+                    "x": 112,
+                    "y": 368
+                },
+                {
+                    "x": 400,
+                    "y": 432
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 368,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 240,
+                    "y": 208,
+                    "tunnel": 2,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 80,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 176,
+                    "y": 400,
+                    "tunnel": 4,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 304,
+                    "y": 464,
+                    "tunnel": 5,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 144,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 352,
+                    "y": 208,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 64,
+                    "y": 400,
+                    "width": 28,
+                    "height": 124
+                },
+                {
+                    "x": 304,
+                    "y": 400,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 384,
+                    "y": 496,
+                    "width": 60,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 288,
+                    "y": 336
+                },
+                {
+                    "x": 352,
+                    "y": 336
+                },
+                {
+                    "x": 96,
+                    "y": 368
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "pooka",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 352,
+                    "y": 208,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 64,
+                    "y": 400,
+                    "tunnel": 3,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 304,
+                    "y": 400,
+                    "tunnel": 4,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 384,
+                    "y": 496,
+                    "tunnel": 5,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 96,
+                    "y": 176,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 336,
+                    "y": 144,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 352,
+                    "y": 240,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 432,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 320,
+                    "y": 480,
+                    "width": 124,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 160,
+                    "y": 368
+                },
+                {
+                    "x": 288,
+                    "y": 368
+                },
+                {
+                    "x": 352,
+                    "y": 368
+                },
+                {
+                    "x": 96,
+                    "y": 464
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 96,
+                    "y": 176,
+                    "tunnel": 1,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 336,
+                    "y": 144,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 352,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 432,
+                    "tunnel": 4,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 320,
+                    "y": 480,
+                    "tunnel": 5,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 336,
+                    "y": 144,
+                    "tunnel": 2,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 144,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 336,
+                    "y": 176,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 96,
+                    "y": 240,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 96,
+                    "y": 400,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 320,
+                    "y": 432,
+                    "width": 124,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 96,
+                    "y": 464
+                },
+                {
+                    "x": 160,
+                    "y": 464
+                },
+                {
+                    "x": 288,
+                    "y": 464
+                },
+                {
+                    "x": 352,
+                    "y": 464
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 336,
+                    "y": 176,
+                    "tunnel": 2,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 96,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 96,
+                    "y": 400,
+                    "tunnel": 4,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 320,
+                    "y": 432,
+                    "tunnel": 5,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 64,
+                    "y": 176,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 352,
+                    "y": 144,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 144,
+                    "y": 240,
+                    "width": 60,
+                    "height": 28
+                },
+                {
+                    "x": 336,
+                    "y": 272,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 400,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 352,
+                    "y": 464,
+                    "width": 28,
+                    "height": 92
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 96,
+                    "y": 496
+                },
+                {
+                    "x": 160,
+                    "y": 496
+                },
+                {
+                    "x": 288,
+                    "y": 496
+                },
+                {
+                    "x": 96,
+                    "y": 208
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "pooka",
+                    "x": 64,
+                    "y": 176,
+                    "tunnel": 1,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 352,
+                    "y": 144,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 144,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 336,
+                    "y": 272,
+                    "tunnel": 4,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 400,
+                    "tunnel": 5,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 352,
+                    "y": 464,
+                    "tunnel": 6,
+                    "axis": "y"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 144,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 384,
+                    "y": 208,
+                    "width": 28,
+                    "height": 124
+                },
+                {
+                    "x": 96,
+                    "y": 240,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 304,
+                    "y": 208,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 96,
+                    "y": 432,
+                    "width": 28,
+                    "height": 124
+                },
+                {
+                    "x": 320,
+                    "y": 464,
+                    "width": 124,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 288,
+                    "y": 496
+                },
+                {
+                    "x": 352,
+                    "y": 496
+                },
+                {
+                    "x": 96,
+                    "y": 208
+                },
+                {
+                    "x": 160,
+                    "y": 208
+                },
+                {
+                    "x": 352,
+                    "y": 208
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 384,
+                    "y": 208,
+                    "tunnel": 2,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 96,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 304,
+                    "y": 208,
+                    "tunnel": 4,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 96,
+                    "y": 432,
+                    "tunnel": 5,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 320,
+                    "y": 464,
+                    "tunnel": 6,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 64,
+                    "y": 176,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 336,
+                    "y": 144,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 144,
+                    "y": 240,
+                    "width": 60,
+                    "height": 28
+                },
+                {
+                    "x": 336,
+                    "y": 272,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 96,
+                    "y": 400,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 352,
+                    "y": 432,
+                    "width": 28,
+                    "height": 124
+                },
+                {
+                    "x": 192,
+                    "y": 496,
+                    "width": 124,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 160,
+                    "y": 208
+                },
+                {
+                    "x": 288,
+                    "y": 208
+                },
+                {
+                    "x": 352,
+                    "y": 208
+                },
+                {
+                    "x": 96,
+                    "y": 336
+                },
+                {
+                    "x": 160,
+                    "y": 336
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "pooka",
+                    "x": 64,
+                    "y": 176,
+                    "tunnel": 1,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 336,
+                    "y": 144,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 144,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 336,
+                    "y": 272,
+                    "tunnel": 4,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 96,
+                    "y": 400,
+                    "tunnel": 5,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 352,
+                    "y": 432,
+                    "tunnel": 6,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 192,
+                    "y": 496,
+                    "tunnel": 7,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 144,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 352,
+                    "y": 176,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 96,
+                    "y": 240,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 320,
+                    "y": 272,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 64,
+                    "y": 432,
+                    "width": 28,
+                    "height": 124
+                },
+                {
+                    "x": 192,
+                    "y": 400,
+                    "width": 124,
+                    "height": 28
+                },
+                {
+                    "x": 352,
+                    "y": 464,
+                    "width": 92,
+                    "height": 28
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 96,
+                    "y": 336
+                },
+                {
+                    "x": 160,
+                    "y": 336
+                },
+                {
+                    "x": 288,
+                    "y": 336
+                },
+                {
+                    "x": 352,
+                    "y": 336
+                },
+                {
+                    "x": 96,
+                    "y": 368
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 352,
+                    "y": 176,
+                    "tunnel": 2,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 96,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 320,
+                    "y": 272,
+                    "tunnel": 4,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 64,
+                    "y": 432,
+                    "tunnel": 5,
+                    "axis": "y"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 192,
+                    "y": 400,
+                    "tunnel": 6,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 352,
+                    "y": 464,
+                    "tunnel": 7,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 144,
+                    "tunnel": 1,
+                    "axis": "x"
+                }
+            ]
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 144,
+                    "y": 208,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 80,
+                    "y": 272,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 304,
+                    "y": 240,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 400,
+                    "y": 304,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 80,
+                    "y": 400,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 224,
+                    "y": 190,
+                    "width": 28,
+                    "height": 228
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 80,
+                    "y": 176
+                },
+                {
+                    "x": 336,
+                    "y": 176
+                },
+                {
+                    "x": 176,
+                    "y": 400
+                },
+                {
+                    "x": 368,
+                    "y": 432
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 144,
+                    "y": 208,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 80,
+                    "y": 272,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 304,
+                    "y": 272,
+                    "tunnel": 3,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 400,
+                    "y": 272,
+                    "tunnel": 4,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 80,
+                    "y": 400,
+                    "tunnel": 5,
+                    "axis": "y"
+                }
+            ],
+            "palette": "LEVEL_3"
+        },
+        {
+            "groundY": 76,
+            "introTunnel": 0,
+            "bottomY": 542,
+            "layers": [
+                {
+                    "top": 76,
+                    "bottom": 196,
+                    "color": "TOP_LEVEL"
+                },
+                {
+                    "top": 196,
+                    "bottom": 322,
+                    "color": "2ND_LEVEL"
+                },
+                {
+                    "top": 322,
+                    "bottom": 450,
+                    "color": "3RD_LEVEL"
+                },
+                {
+                    "top": 450,
+                    "bottom": 542,
+                    "color": "4TH_LEVEL"
+                }
+            ],
+            "player": {
+                "x": 400,
+                "y": 62,
+                "facing": "left"
+            },
+            "tunnels": [
+                {
+                    "x": 224,
+                    "y": 304,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 112,
+                    "y": 208,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 272,
+                    "y": 240,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 400,
+                    "y": 240,
+                    "width": 28,
+                    "height": 92
+                },
+                {
+                    "x": 336,
+                    "y": 400,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 176,
+                    "y": 432,
+                    "width": 92,
+                    "height": 28
+                },
+                {
+                    "x": 224,
+                    "y": 190,
+                    "width": 28,
+                    "height": 228
+                }
+            ],
+            "rocks": [
+                {
+                    "x": 48,
+                    "y": 336
+                },
+                {
+                    "x": 336,
+                    "y": 304
+                },
+                {
+                    "x": 304,
+                    "y": 464
+                }
+            ],
+            "enemies": [
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 208,
+                    "tunnel": 1,
+                    "axis": "x"
+                },
+                {
+                    "texture": "pooka",
+                    "x": 272,
+                    "y": 240,
+                    "tunnel": 2,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 400,
+                    "y": 240,
+                    "tunnel": 3,
+                    "axis": "y"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 336,
+                    "y": 400,
+                    "tunnel": 4,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 176,
+                    "y": 432,
+                    "tunnel": 5,
+                    "axis": "x"
+                },
+                {
+                    "texture": "fygar",
+                    "x": 112,
+                    "y": 208,
+                    "tunnel": 1,
+                    "axis": "x"
+                }
+            ],
+            "palette": "LEVEL_3"
+        }
+    ]
+}

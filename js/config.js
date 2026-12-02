@@ -1,6 +1,9 @@
 // Match splash.png's native dimensions (7:9 aspect ratio).
 export const WIDTH = 448;
 export const HEIGHT = 576;
+// splash-proportions.png: actors/tunnels occupy approximately 1/16 of the world width.
+export const ACTOR_SIZE = WIDTH / 16;
+export const WORLD_CELL_SIZE = WIDTH / 14;
 export const PLAYER_SPEED = 160;
 export const ENEMY_COUNT = 5;
 export const ENEMY_SPEED = 50;
