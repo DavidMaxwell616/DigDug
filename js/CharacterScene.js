@@ -120,6 +120,7 @@ export default class CharacterScene extends Phaser.Scene {
             .setAngle(direction < 0 ? 180 : 0).setDisplaySize(reach, 8 * ACTOR_SIZE / 15);
         frames.forEach((frame, index) => {
             this.time.delayedCall(index * 600, () => {
+                this.audio.play('shot');
                 this.audio.play(index === frames.length - 1 ? 'burst' : 'pump');
                 enemy.setFrame(frame);
                 this.digger.setFrame(index % 2);

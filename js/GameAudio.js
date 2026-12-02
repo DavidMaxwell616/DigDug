@@ -1,11 +1,12 @@
 const TRACKS = {
+    credit: '01. Credit Sound',
     start: '02. Start Music', music: '03. In-Game Music', shot: '04. Dig Dug - Shot',
     pump: '05. Dig Dug - Pumping', burst: '06. Monster - Blow',
     last: '07. Last One Sound', lastMusic: '08. Last One Music', clear: '09. Stage Clear',
     ghost: '11. Monster - Moving', flame: '12. Fygar - Flame',
     rockDrop: '13. Rock - Dropping', rockHit: '14. Rock - Hit', rockBreak: '15. Rock - Broken',
     bonus: '17. Bonus Sound', death: '20. Miss', gameOver: '21. Game Over',
-    highScore: '22. High Score'
+    highScore: '22. High Score', hurry: '18. Hurry-Up Sound', hurryMusic: '19. Hurry-Up Music'
 };
 
 export default class GameAudio {
@@ -61,5 +62,19 @@ export default class GameAudio {
     stopAll() {
         this.stopMusic();
         for (const sound of this.effects.values()) sound.stop();
+    }
+
+    startRound(newGame) {
+        const begin = () => {
+            if (newGame) {
+                const credit = this.play('credit');
+                this.scene.time.delayedCall(Math.max(250, (credit?.duration ?? 0) * 1000),
+                    () => this.play('start'));
+            } else this.play('start');
+        };
+        if (this.scene.sound.locked) {
+            this.scene.sound.once('unlocked', begin);
+            this.scene.events.once('shutdown', () => this.scene.sound.off('unlocked', begin));
+        } else begin();
     }
 }

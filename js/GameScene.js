@@ -51,7 +51,9 @@ export default class GameScene extends Phaser.Scene {
     create(data = {}) {
         this.physics.resume();
         this.audio = new GameAudio(this);
-        this.audio.play('start');
+        this.audio.startRound(data.score === undefined);
+        this.hurryUp = false;
+        this.lastEnemyAt = null;
         this.round = data.round ?? 1;
         const difficulty = Math.max(0, this.round - 1);
         // Preserve the first twelve rounds, then keep increasing difficulty on
@@ -331,7 +333,8 @@ export default class GameScene extends Phaser.Scene {
             .setAngle(Math.atan2(direction.y, direction.x) * 180 / Math.PI)
             .setVisible(true).play('digger-hose-shoot');
 
-        this.audio.play(target ? 'pump' : 'shot');
+        this.audio.play('shot');
+        if (target) this.audio.play('pump');
         if (!target) return;
         target.ghosting = false;
         this.stopFygarFire(target);
@@ -455,7 +458,7 @@ export default class GameScene extends Phaser.Scene {
     advanceLevel() {
         if (this.advancingLevel) return;
         this.audio.stopMusic();
-        this.audio.play('clear');
+        const clearSound = this.audio.play('clear');
         this.advancingLevel = true;
         this.ready = false;
         this.moveTarget = null;
@@ -463,7 +466,7 @@ export default class GameScene extends Phaser.Scene {
         this.player.anims.stop();
         this.hose.setVisible(false);
         // Allow the last burst's score popup to finish before rebuilding the world.
-        this.time.delayedCall(1100, () => {
+        this.time.delayedCall(Math.max(1100, (clearSound?.duration ?? 0) * 1000 + 100), () => {
             this.scene.restart({ round: this.round + 1, score: this.registry.get('score'), lives: this.lives });
         });
     }
@@ -636,6 +639,7 @@ export default class GameScene extends Phaser.Scene {
         if (survivors.length !== 1 || survivors[0].fleeing) return;
         const enemy = survivors[0];
         this.audio.play('last');
+        this.lastEnemyAt = this.time.now;
         enemy.fleeing = true;
         enemy.ghosting = false;
         this.stopFygarFire(enemy);
@@ -690,7 +694,11 @@ export default class GameScene extends Phaser.Scene {
         const previousY = this.player.y;
         this.movePlayer(delta);
         const fleeing = this.enemies.some(enemy => enemy.fleeing && !enemy.bursting && !enemy.squashed);
-        this.audio.setMusic(fleeing ? 'lastMusic' : 'music',
+        if (fleeing && !this.hurryUp && this.lastEnemyAt !== null && time - this.lastEnemyAt >= 10000) {
+            this.hurryUp = true;
+            this.audio.play('hurry');
+        }
+        this.audio.setMusic(fleeing ? (this.hurryUp ? 'hurryMusic' : 'lastMusic') : 'music',
             fleeing || this.player.x !== previousX || this.player.y !== previousY);
         this.digTunnel(true);
         this.collectVegetable();
