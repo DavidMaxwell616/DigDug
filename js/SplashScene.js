@@ -1,3 +1,4 @@
+import { startFygarWindup, cancelFygarWindup, WINDUP_MS } from './FygarWindup.js';
 import GameAudio from './GameAudio.js';
 import { WIDTH, HEIGHT, ACTOR_SIZE, WORLD_CELL_SIZE } from './config.js';
 import DigDugFont from './DigDugFont.js';
@@ -165,7 +166,7 @@ export default class SplashScene extends Phaser.Scene {
         const diggerBottom = GROUND_Y + TUNNEL_DEPTH;
         const remainingDistance = Math.max(0, diggerBottom - this.digger.y) +
             (TUNNEL_RIGHT - this.digger.x) + (diggerBottom - SURFACE_Y);
-        const fireSeconds = 2 * 4 / 6;
+        const fireSeconds = 2 * 4 / 6 + WINDUP_MS / 1000;
         // Arrive just before resurfacing, allowing for frame timing at the turns.
         const marchingSeconds = Math.max(1, remainingDistance / 60 - fireSeconds - 0.4);
         this.processionSpeed = (procession.x - this.processionEndX) / marchingSeconds;
@@ -179,8 +180,10 @@ export default class SplashScene extends Phaser.Scene {
                 fygar.anims.stop();
                 pooka.anims.stop();
                 fire.once('animationcomplete', () => this.resumeProcession());
-                fire.setVisible(true).play('fygar-breathe-fire');
-                this.audio.play('flame');
+                startFygarWindup(this, fygar, () => {
+                    fire.setVisible(true).play('fygar-breathe-fire');
+                    this.audio.play('flame');
+                });
             }
         });
     }
@@ -205,6 +208,7 @@ export default class SplashScene extends Phaser.Scene {
         this.processionFrozen = true;
         if (!this.procession?.active) return;
         this.tweens.killTweensOf(this.procession);
+        cancelFygarWindup(this.processionFygar);
         this.processionFygar.anims.pause();
         this.processionPooka.anims.pause();
         this.processionFire.anims.pause();
@@ -331,7 +335,7 @@ export default class SplashScene extends Phaser.Scene {
 
     createScoreDisplay() {
         const score = this.registry.get('score') ?? 0;
-        const highScore = this.registry.get('highScore') ?? 10000;
+        const highScore = this.registry.get('highScore') ?? 0;
 
         for (const [x, label, value] of [
             [WIDTH / 6, '1UP', score],

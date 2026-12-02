@@ -7,10 +7,10 @@ export function loadHighScores() {
         const scores = (Array.isArray(saved?.scores) ? saved.scores : [])
             .filter(entry => validScore(entry?.score) && Number.isSafeInteger(entry.round) && entry.round > 0)
             .sort((a, b) => b.score - a.score || b.round - a.round).slice(0, 5);
-        return { best: Math.max(10000, validScore(saved?.best) ? saved.best : 0,
+        return { best: Math.max(0, validScore(saved?.best) ? saved.best : 0,
             ...scores.map(entry => entry.score)), scores };
     } catch {
-        return { best: 10000, scores: [] };
+        return { best: 0, scores: [] };
     }
 }
 

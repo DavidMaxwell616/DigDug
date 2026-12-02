@@ -1,3 +1,4 @@
+import { startFygarWindup, cancelFygarWindup, WINDUP_MS } from './FygarWindup.js';
 import GameAudio from './GameAudio.js';
 import { saveHighScores, recordFinishedGame } from './HighScores.js';
 import { WIDTH, HEIGHT, ACTOR_SIZE, WORLD_CELL_SIZE, PLAYER_SPEED, ENEMY_SPEED, COLOR_PALETTE } from './config.js';
@@ -253,6 +254,10 @@ export default class GameScene extends Phaser.Scene {
             if (spawn.texture === 'fygar') {
                 enemy.fire = this.add.sprite(0, 0, 'fygar-fire', 0)
                     .setScale(ACTOR_SIZE / 15).setDepth(4).setVisible(false);
+                enemy.fireClip = this.make.graphics({ x: 0, y: 0 }, false);
+                enemy.fireMask = enemy.fireClip.createGeometryMask();
+                enemy.fire.setMask(enemy.fireMask);
+                enemy.fire.on('animationupdate', () => this.clipFygarFire(enemy));
                 enemy.fireReadyAt = this.time.now + this.fireCooldown;
                 enemy.nextFireAt = this.time.now + Phaser.Math.Between(
                     Math.round(this.fireCooldown * 4 / 3), Math.round(this.fireCooldown * 8 / 3));
@@ -262,7 +267,11 @@ export default class GameScene extends Phaser.Scene {
                         enemy.play('level-fygar');
                     }
                 });
-                enemy.once('destroy', () => enemy.fire.destroy());
+                enemy.once('destroy', () => {
+                    enemy.fire.destroy();
+                    enemy.fireMask.destroy();
+                    enemy.fireClip.destroy();
+                });
             }
             return enemy;
         });
@@ -271,7 +280,7 @@ export default class GameScene extends Phaser.Scene {
     createHud() {
         for (const [x, label, value] of [
             [WIDTH / 6, '1UP', String(this.registry.get('score')).padStart(2, '0')],
-            [WIDTH / 2, 'HIGH SCORE', this.registry.get('highScore') ?? 10000]
+            [WIDTH / 2, 'HIGH SCORE', this.registry.get('highScore') ?? 0]
         ]) {
             this.font.add(x, 0, label).setOrigin(0.5, 0).setTint(0xff0000);
             const display = this.font.add(x, 16, value).setOrigin(0.5, 0).setTint(0xffffff);
@@ -372,7 +381,7 @@ export default class GameScene extends Phaser.Scene {
 
     addScore(points, x, y) {
         const score = this.registry.get('score') + points;
-        const previousBest = this.registry.get('highScore') ?? 10000;
+        const previousBest = this.registry.get('highScore') ?? 0;
         const highScore = Math.max(previousBest, score);
         this.registry.set('score', score);
         this.registry.set('highScore', highScore);
@@ -505,7 +514,8 @@ export default class GameScene extends Phaser.Scene {
     }
 
     stopFygarFire(enemy) {
-        if (!enemy.fire || !enemy.fire.visible) return;
+        if (!enemy.fire || (!enemy.fire.visible && !enemy.fireWindup)) return;
+        cancelFygarWindup(enemy);
         enemy.fire.anims.stop();
         enemy.fire.setVisible(false);
         enemy.fireReadyAt = this.time.now + this.fireCooldown;
@@ -513,26 +523,55 @@ export default class GameScene extends Phaser.Scene {
             Math.round(this.fireCooldown * 4 / 3), Math.round(this.fireCooldown * 8 / 3));
     }
 
+    clipFygarFire(enemy) {
+        const fire = enemy.fire;
+        const direction = fire.flipX ? -1 : 1;
+        const top = Math.round(fire.y - ACTOR_SIZE / 2);
+        const bottom = Math.round(fire.y + ACTOR_SIZE / 2);
+        const mouth = Math.round(fire.x);
+        let reach = 0;
+        for (let step = 0; step < Math.floor(fire.displayWidth); step++) {
+            const x = direction > 0 ? mouth + step : mouth - step - 1;
+            let blocked = false;
+            for (let y = top; y < bottom; y++) {
+                if (!this.soil.rowIsOpen(x, x + 1, y)) { blocked = true; break; }
+            }
+            if (blocked) break;
+            reach++;
+        }
+        const left = direction > 0 ? mouth : mouth - reach;
+        enemy.fireBounds = reach ? { left, right: left + reach, top, bottom } : null;
+        enemy.fireClip.clear();
+        if (reach) enemy.fireClip.fillStyle(0xffffff).fillRect(left, top, reach, bottom - top);
+    }
+
     updateFygarFire(enemy, time) {
         if (!enemy.fire) return false;
-        if (enemy.fire.visible) return true;
+        if (enemy.fire.visible) {
+            this.clipFygarFire(enemy);
+            return true;
+        }
+        if (enemy.fireWindup) return true;
         if (time < enemy.fireReadyAt) return false;
         const direction = enemy.flipX ? -1 : 1;
         const forward = (this.player.x - enemy.x) * direction;
         const facingDigger = forward > 0 && forward <= ACTOR_SIZE / 2 + 48 * enemy.scaleX &&
             Math.abs(this.player.y - (enemy.y - ACTOR_SIZE / 2)) <= ACTOR_SIZE / 2;
         if (!facingDigger && time < enemy.nextFireAt) return false;
-        enemy.anims.stop();
-        enemy.fire.setPosition(enemy.x + direction * ACTOR_SIZE / 2, enemy.y - ACTOR_SIZE / 2)
-            .setOrigin(direction > 0 ? 0 : 1, 0.5).setFlipX(enemy.flipX)
-            .setVisible(true).play('level-fygar-fire');
-        this.audio.play('flame');
+        startFygarWindup(this, enemy, () => {
+            enemy.anims.stop();
+            enemy.fire.setPosition(enemy.x + direction * ACTOR_SIZE / 2, enemy.y - ACTOR_SIZE / 2)
+                .setOrigin(direction > 0 ? 0 : 1, 0.5).setFlipX(enemy.flipX)
+                .setVisible(true).play('level-fygar-fire');
+            this.clipFygarFire(enemy);
+            this.audio.play('flame');
+        });
         return true;
     }
 
     updateEnemyGhost(enemy, time, delta) {
         if (!enemy.ghosting) {
-            if (time < enemy.nextGhostAt || enemy.fire?.visible) return false;
+            if (time < enemy.nextGhostAt || enemy.fire?.visible || enemy.fireWindup) return false;
             const cavity = this.level.tunnels[this.level.introTunnel];
             // Keep a fixed destination for each crossing so the eyes do not jitter
             // or chase forever when Digger changes direction.
@@ -889,7 +928,8 @@ export default class GameScene extends Phaser.Scene {
             if (!enemy.active || enemy.inflation > 0 || enemy.bursting || enemy.squashed) continue;
             const touchesEnemy = Math.abs(this.player.x - enemy.x) < ACTOR_SIZE &&
                 Math.abs(this.player.y - (enemy.y - half)) < ACTOR_SIZE;
-            const flame = enemy.fire?.visible ? enemy.fire.getBounds() : null;
+            if (enemy.fire?.visible) this.clipFygarFire(enemy);
+            const flame = enemy.fire?.visible ? enemy.fireBounds : null;
             const touchesFire = flame && this.player.x + half > flame.left &&
                 this.player.x - half < flame.right && this.player.y + half > flame.top &&
                 this.player.y - half < flame.bottom;

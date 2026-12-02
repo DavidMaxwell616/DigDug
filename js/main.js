@@ -17,6 +17,9 @@ const config = {
     width: WIDTH,
     height: HEIGHT,
     pixelArt: true,
+    antialias: false,
+    antialiasGL: false,
+    roundPixels: true,
     physics: {
         default: 'arcade',
         arcade: {
@@ -24,6 +27,7 @@ const config = {
             debug: false
         }
     },
+    // Allow fractional mobile scaling while preserving the native aspect ratio.
     scale: { mode: Phaser.Scale.FIT, autoCenter: Phaser.Scale.CENTER_BOTH },
     scene: [SplashScene, CharacterScene, GameScene]
 };

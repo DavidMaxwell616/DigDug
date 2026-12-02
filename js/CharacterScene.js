@@ -1,3 +1,4 @@
+import { startFygarWindup, cancelFygarWindup, WINDUP_MS } from './FygarWindup.js';
 import GameAudio from './GameAudio.js';
 import { WIDTH, HEIGHT, ACTOR_SIZE } from './config.js';
 import DigDugFont from './DigDugFont.js';
@@ -25,7 +26,7 @@ export default class CharacterScene extends Phaser.Scene {
         this.font = new DigDugFont(this);
         for (const [x, label, value] of [
             [WIDTH / 6, '1UP', this.registry.get('score') ?? 0],
-            [WIDTH / 2, 'HIGH SCORE', this.registry.get('highScore') ?? 10000]
+            [WIDTH / 2, 'HIGH SCORE', this.registry.get('highScore') ?? 0]
         ]) {
             this.font.add(x, 0, label).setOrigin(0.5, 0).setTint(0xff0000);
             this.font.add(x, 16, String(value).padStart(2, '0')).setOrigin(0.5, 0);
@@ -84,19 +85,22 @@ export default class CharacterScene extends Phaser.Scene {
     }
 
     update(time) {
-        if (!this.fygar.visible || this.fygarInflating || this.fire.visible || time < this.fireReadyAt) return;
+        if (!this.fygar.visible || this.fygarInflating || this.fire.visible || this.fygar.fireWindup || time < this.fireReadyAt) return;
         const direction = this.fygar.flipX ? -1 : 1;
         const facingDigger = this.digger.visible && (this.digger.x - this.fygar.x) * direction > 0 &&
             Math.abs(this.digger.y - (this.fygar.y - ACTOR_SIZE / 2)) <= ACTOR_SIZE / 2;
         if (!facingDigger && time < this.nextFireAt) return;
-        this.fygar.anims.stop();
-        this.fire.setPosition(this.fygar.x + direction * ACTOR_SIZE / 2, this.fygar.y - ACTOR_SIZE / 2)
-            .setOrigin(direction > 0 ? 0 : 1, 0.5).setFlipX(this.fygar.flipX)
-            .setVisible(true).play('fygar-breathe-fire');
-        this.audio.play('flame');
+        startFygarWindup(this, this.fygar, () => {
+            this.fygar.anims.stop();
+            this.fire.setPosition(this.fygar.x + direction * ACTOR_SIZE / 2, this.fygar.y - ACTOR_SIZE / 2)
+                .setOrigin(direction > 0 ? 0 : 1, 0.5).setFlipX(this.fygar.flipX)
+                .setVisible(true).play('fygar-breathe-fire');
+            this.audio.play('flame');
+        });
     }
 
     stopFygarFire() {
+        cancelFygarWindup(this.fygar);
         this.fire.anims.stop();
         this.fire.setVisible(false);
         this.fireReadyAt = this.time.now + 3000;
